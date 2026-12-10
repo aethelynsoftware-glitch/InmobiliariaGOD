@@ -1,0 +1,10 @@
+:root { color-scheme: light; font-family: Arial, sans-serif; color: #172338; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
+.content { width: min(100%, 42rem); }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: .5rem 0 1.5rem; line-height: 1.08; }
+p { font-size: 1.125rem; line-height: 1.6; }
+.eyebrow { color: #31577a; font-size: .875rem; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+.skip { position: absolute; top: -5rem; left: 1rem; padding: .75rem; background: white; color: #172338; }
+.skip:focus { top: 1rem; outline: 3px solid #31577a; }
