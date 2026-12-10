@@ -14,7 +14,7 @@ Actualizado: 2026-12-10.
 ## Bloqueos y decisiones pendientes
 
 - Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. Cobertura de subdominios sigue pendiente.
-- Flujo de PR remoto: no hay remoto Git configurado; se necesita la URL del repositorio remoto y acceso apropiado para abrir y comprobar un PR. Los cambios quedan en rama local.
+- Flujo de PR remoto: `origin` está configurado; el remoto respondió sin referencias antes del intento. La creación de `main` con solo los documentos iniciales falló con HTTP 403: la cuenta autenticada carece de permiso de escritura. No se publicó ninguna referencia mediante ese intento. Solicitar acceso de escritura y volver a comprobar el estado remoto antes de reintentar. Los cambios permanecen en ramas locales.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias. No se requieren credenciales para bootstrap o datos ficticios.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados; no necesarios para T0.1/T0.2. No crear integraciones reales sin la configuración y autorización necesarias.
 
