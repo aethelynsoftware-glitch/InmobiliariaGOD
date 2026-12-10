@@ -14,7 +14,7 @@ Actualizado: 2026-12-10.
 ## Bloqueos y decisiones pendientes
 
 - Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. Cobertura de subdominios sigue pendiente.
-- Flujo de PR remoto: `origin` está configurado y `main` remoto apunta a la base documental limpia `c50f736`; el intento anterior con HTTP 403 se resolvió. La cuenta tiene escritura pero no administración; la consulta de protección de `main` respondió HTTP 404, por lo que no se pudo verificar ni configurar la protección. Solicitar acceso de administración o que una persona administradora establezca y confirme la protección, revisiones y checks requeridos. No integrar hasta verificarlo.
+- Flujo de PR remoto: `origin` y `main` remoto apuntan a la base documental limpia `c50f736`. La persona administradora confirmó acceso en el navegador y GitHub muestra una regla para `main`. Se configuró revisión por PR; la selección de checks concretos sigue pendiente de su primera ejecución y de verificación independiente. No integrar hasta verificar protección, revisión aprobada y checks aplicables.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias. No se requieren credenciales para bootstrap o datos ficticios.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados; no necesarios para T0.1/T0.2. No crear integraciones reales sin la configuración y autorización necesarias.
 
