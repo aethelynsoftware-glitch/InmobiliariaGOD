@@ -12,7 +12,7 @@ Actualizado: 2026-12-10.
 ## Bloqueos y decisiones pendientes
 
 - Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. La cobertura de subdominios sigue pendiente.
-- Flujo de PR remoto: no hay remoto Git configurado; se necesita la URL del repositorio remoto y acceso apropiado para abrir y comprobar un PR. Los cambios quedan en rama local.
+- Flujo de PR remoto: el coordinador informó que `main` remoto contiene la base limpia `c50f736` y que GitHub muestra una regla para `main`. Los checks concretos aún no están seleccionados y la protección no se ha verificado. Esta candidata sigue en rama local; quedan pendientes la revisión de QA, el PR y la comprobación de CI remoto.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias. No se requieren credenciales para bootstrap o datos ficticios.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados; no necesarios para T0.1/T0.2. No crear integraciones reales sin la configuración y autorización necesarias.
 
@@ -27,5 +27,5 @@ Actualizado: 2026-12-10.
 - Rama `feat/bootstrap-clean` desde `c50f736`; traslado de fuentes del bootstrap mediante lista explícita y comparación SHA-256. La rama y el worktree anteriores se conservan intactos.
 - Next.js, React y TypeScript en monorepo npm, con configuración de marca neutral, paquetes de dominio y UI, página inicial y CI. Sin buscador, catálogo ni integraciones reales.
 - `npm ci` informó cero vulnerabilidades conocidas y advirtió que ESLint 9.39.5 no tiene soporte. ESLint 9.39.5 se eligió por compatibilidad con complementos de `eslint-config-next` 16.5.1; npm advierte que ya no tiene soporte. Evaluar una actualización compatible antes de producción.
-- QA informó un identificador personal en la historia original; se preparó una candidata con historia saneada y respaldo privado. No publicar ni integrar hasta que Tech Lead y QA validen la candidata, el traslado y la decisión de base. No reescribir ni eliminar la historia original unilateralmente.
-- T0.1 sigue en auditoría independiente y no se declara cerrada. No se ha comprobado CI remoto ni abierto PR.
+- QA informó un identificador personal en la historia original; se preparó una candidata con historia saneada y respaldo privado. El coordinador informó que la base limpia se publicó en `main`; no publicar ni integrar esta rama hasta que Tech Lead y QA validen el traslado y la revisión. No reescribir ni eliminar la historia original unilateralmente.
+- T0.1 sigue en auditoría independiente y no se declara cerrada. QA & Release debe revisar la evidencia, los conflictos de `STATUS.md` y los checks del commit; no se ha comprobado CI remoto ni abierto PR.
