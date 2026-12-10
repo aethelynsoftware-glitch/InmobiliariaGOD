@@ -7,11 +7,12 @@ Actualizado: 2026-12-10.
 - Directorio inicialmente vacío; repositorio Git inicializado en `main`. Documentos de arranque creados según la excepción del flujo de PR. Ninguna fase se declara completa.
 - Arquitectura y tareas iniciales en `PLAN.md`. T0.2 prepara aplicación, dependencias y CI en rama aislada; no hay migraciones ni servicios configurados.
 - Investigación preliminar basada en resultados públicos indexados: inicio, landing, propiedad, oficina y agente. No equivale a una revisión visual o funcional completa. La cobertura de subdominios públicos está pendiente de descubrimiento y comprobación en T0.1.
-- Validación local de T0.2: `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` y `npm run test:integration` completados correctamente. La prueba de integración comprobó HTTP 200 y contenido inicial.
+- Validación local de T0.2: `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` y `npm run test:integration` completados correctamente. QA detectó un falso positivo posible en la prueba HTTP anterior. Se corrigió con puerto asignado por el sistema, señal del proceso hijo y verificación de identidad de respuesta; regresiones de colisión, fallo de arranque y limpieza pasaron. La integración real respondió HTTP 200.
 
 ## Bloqueos y decisiones pendientes
 
-- Auditoría visual y de subdominios: pendiente; por ahora no se ha identificado un bloqueo de permisos o WAF. Si aparece, detener el punto afectado, registrar la evidencia sin datos sensibles y solicitar el acceso necesario.
+- Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. La cobertura de subdominios sigue pendiente.
+- Flujo de PR remoto: no hay remoto Git configurado; se necesita la URL del repositorio remoto y acceso apropiado para abrir y comprobar un PR. Los cambios quedan en rama local.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias. No se requieren credenciales para bootstrap o datos ficticios.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados; no necesarios para T0.1/T0.2. No crear integraciones reales sin la configuración y autorización necesarias.
 

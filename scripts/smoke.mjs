@@ -1,19 +1,13 @@
-import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { startServer, requestOwnedServer } from './server-control.mjs';
 
-const port = 31987;
-const server = spawn(process.execPath, ['../../node_modules/next/dist/bin/next', 'start', '-p', String(port), '-H', '127.0.0.1'], { cwd: 'apps/web', stdio: 'inherit' });
+const server = await startServer(fileURLToPath(new URL('./smoke-server.mjs', import.meta.url)));
 try {
-  let response;
-  for (let i = 0; i < 50; i++) {
-    try { response = await fetch(`http://127.0.0.1:${port}/`); break; }
-    catch { await new Promise(resolve => setTimeout(resolve, 200)); }
-  }
-  assert.ok(response, 'El servidor no arrancó');
+  const response = await requestOwnedServer(server);
   assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<html lang="es"/);
-  assert.match(html, /Tu inmobiliaria/);
-  assert.match(html, /id="contenido"/);
+  assert.match(response.body, /<html lang="es"/);
+  assert.match(response.body, /Tu inmobiliaria/);
+  assert.match(response.body, /id="contenido"/);
   console.log('HTTP smoke test: OK');
-} finally { server.kill('SIGTERM'); }
+} finally { await server.stop(); }

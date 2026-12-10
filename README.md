@@ -12,4 +12,4 @@ npm test
 npm run test:integration
 ```
 
-La prueba HTTP requiere ejecutar `npm run build` primero y usa el puerto local 31987. `apps/web` contiene la aplicación Next.js; `packages/config`, `packages/domain` y `packages/ui` delimitan configuración, dominio y presentación. La página es una base neutra sin buscador ni contacto operativo. No se necesitan servicios externos ni credenciales. Las fases y limitaciones están en `PLAN.md` y `STATUS.md`.
+La prueba HTTP requiere ejecutar `npm run build` primero y usa un puerto local asignado por el sistema. `apps/web` contiene la aplicación Next.js; `packages/config`, `packages/domain` y `packages/ui` delimitan configuración, dominio y presentación. La página es una base neutra sin buscador ni contacto operativo. No se necesitan servicios externos ni credenciales. Las fases y limitaciones están en `PLAN.md` y `STATUS.md`.
