@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
+import { brandConfig } from '@inmobiliaria/config';
+import { BrandFrame } from '../components/BrandFrame';
 import './styles.css';
 
-export const metadata: Metadata = { title: 'Tu inmobiliaria', description: 'Base de plataforma inmobiliaria.' };
+export const metadata: Metadata = {
+  title: { default: brandConfig.name, template: '%s · ' + brandConfig.name },
+  description: 'Explora un catálogo ficticio de propiedades en venta, alquiler y anticrético.',
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body><a className="skip" href="#contenido">Saltar al contenido</a>{children}</body></html>;
+  return <BrandFrame brand={brandConfig}>{children}</BrandFrame>;
 }

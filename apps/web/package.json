@@ -2,6 +2,17 @@
   "name": "@inmobiliaria/web",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
-  "dependencies": { "next": "16.5.1", "react": "19.3.1", "react-dom": "19.3.1", "@inmobiliaria/config": "0.1.0", "@inmobiliaria/ui": "0.1.0" }
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@inmobiliaria/config": "0.1.0",
+    "@inmobiliaria/domain": "0.1.0",
+    "@inmobiliaria/ui": "0.1.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
 }

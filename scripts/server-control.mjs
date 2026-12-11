@@ -31,9 +31,12 @@ export async function startServer(script, { port = 0, timeoutMs = 20000 } = {}) 
   }
 }
 
-export async function requestOwnedServer(server) {
+export async function requestOwnedServer(server, path = '/') {
+  const origin = `http://127.0.0.1:${server.info.port}`;
+  const url = new URL(path, origin);
+  if (url.origin !== origin) throw new Error('Destino ajeno al servidor de prueba');
   const response = await Promise.race([
-    fetch(`http://127.0.0.1:${server.info.port}/`, { signal: AbortSignal.timeout(10000) }),
+    fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10000) }),
     server.exit.then(() => { throw new Error('Servidor terminó antes de responder'); })
   ]);
   if (response.headers.get('x-smoke-token') !== server.info.token) throw new Error('Respuesta de servidor ajeno');
