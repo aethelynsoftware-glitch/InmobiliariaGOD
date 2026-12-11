@@ -44,6 +44,9 @@ La demo de solo lectura (`60c8a35`) parte del portal público (`7525475`) y enla
 
 ## Bloqueos y decisiones pendientes
 
+- Integración de la candidata `543b1c9`: el árbol actual fue validado localmente, pero la cadena de commits añadiría al remoto siete objetos históricos con referencias de marca anteriores. Se preparó el commit local `e0b8a6738cf0684f4706fb744836401078d04922` con el mismo árbol y como padre la base `1917470`; no se reescribió ninguna referencia existente. Requiere revisar el nuevo SHA, acordar el uso de este historial condensado y completar PR y checks antes de integrar.
+- Protección remota: la consulta API de protección devolvió HTTP 404 con la cuenta disponible; no se pudo verificar la regla ni concluir que no exista. Solicitar acceso de lectura a la protección o evidencia verificable para QA, luego confirmar base, regla, aprobación y CI. No publicar ni mover `main` mientras persista el bloqueo.
+
 - Auditoría visual: la captura de Orca volvió a funcionar; el timeout previo no se reprodujo. No se guardaron imágenes con contenido de terceros. La cobertura visual, de teclado y de subdominios permanece incompleta; una consulta pasiva al índice de certificados agotó el tiempo de espera sin identificar causa.
 - En una consulta histórica posterior, un alias redirigió a la portada y otro candidato presentó una discrepancia entre certificado y host. La inspección se detuvo sin eludir TLS. Su contenido quedó sin verificar. La suspensión vigente comprende también este candidato.
 - Protección y PR: QA verificó en Orca la regla de `main`, una aprobación y `verify` obligatorio, antes de integrar los PR #1 y #2. Toda nueva propuesta requiere revisión de su SHA, privacidad, CI y aprobación en GitHub.
