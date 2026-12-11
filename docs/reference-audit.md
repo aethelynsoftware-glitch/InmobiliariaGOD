@@ -9,6 +9,7 @@ Fecha: 2026-12-10, zona America/La_Paz. Método: navegador integrado de Orca, vi
 | [Inicio](https://remax.bo/) 1440 × 900 | Barra superior horizontal; hero centrado sobre imagen oscurecida, cuatro acciones y buscador horizontal. Bajo el hero aparecen tarjetas de navegación. Solo se inspeccionó la zona inicial. | P0: jerarquía clara, acciones y búsqueda accesibles; utilizar identidad, fotografías y textos propios. |
 | Inicio 390 × 844 y 320 × 640 | Cabecera compacta con menú; acciones apiladas y buscador en una tarjeta vertical. A 320 × 640 el buscador queda por debajo de la primera pantalla, alcanzable mediante desplazamiento; no se juzgó toda la página. En una medición inicial de 320 × 640, `scrollWidth` coincidió con el ancho del viewport, sin probar todos los estados. | P0: reflujo adaptativo; verificar que controles y resultados sigan accesibles a 320 y 390 píxeles sin desbordamiento inesperado. |
 | [Búsqueda](https://remax.bo/search), diálogo avanzado 1440 × 900 y 390 × 844 | En escritorio aparece un diálogo ancho de varias columnas sobre resultados y mapa; en móvil se presenta como panel vertical desplazable. No se verificaron todos los filtros, sus efectos ni el mapa. | P1: diálogo con grupos semánticos, foco gestionado, controles visibles y accesibles, cierre, aplicación y limpieza comprobables con teclado. |
+| [Ficha de propiedad](https://remax.bo/propiedad/venta-oficina-cochabamba-centro-120123012-75), 1440 × 900 y 390 × 844 | En escritorio la zona inicial muestra navegación jerárquica, título, imagen grande con miniaturas laterales y controles de galería; en móvil la galería se reorganiza con miniaturas horizontales. Solo se inspeccionó la parte superior; no se probaron contactos ni galería. | P0: galería adaptable con navegación y alternativa textual accesibles; no incorporar fotografías ni datos del inmueble de referencia. |
 
 Observaciones de accesibilidad puntuales, no diagnósticos exhaustivos:
 
@@ -60,7 +61,7 @@ Observación funcional adicional: al pulsar el primer botón temático «Ver má
 
 ## Bloqueos y siguientes pasos
 
-1. **Captura visual bloqueada:** Orca no pudo dibujar el frame en dos intentos. Se necesita un navegador/acceso de inspección visual funcional o asistencia del usuario para completar capturas sin datos personales y evaluar escritorio/móvil. No se afirma que sea un WAF ni falta de permiso del sitio.
+1. **Captura visual:** en la primera revisión Orca no pudo dibujar el frame en dos intentos; en la actualización posterior sí funcionó. Sigue pendiente ampliar la inspección de páginas y estados; no se afirma que el fallo histórico fuera WAF o falta de permiso.
 2. **Cobertura pendiente:** inspeccionar directamente detalle, directorios, perfiles, landings y cada subdominio público que se encuentre; registrar URL, fecha, método y evidencia. Verificar flujos con datos no personales, sin enviar formularios reales.
 3. **Accesibilidad pendiente:** probar foco, teclado, tamaños y estados; el árbol por sí solo no demuestra cumplimiento.
 4. **Integración bloqueada:** `main` contiene el bootstrap y GitHub muestra una regla para `main`, según coordinación. Los checks concretos y el comportamiento de la protección requieren verificación antes de integrar. La auditoría visual sigue pendiente.
