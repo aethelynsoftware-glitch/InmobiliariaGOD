@@ -1,5 +1,25 @@
 # Auditoría pública T0.1 — corte parcial
 
+## Actualización de flujos, accesibilidad y descubrimiento pasivo
+
+Fecha: 2026-12-11, zona America/La_Paz. La inspección se realizó sin autenticación ni envío de formularios, con el navegador integrado de Orca y viewport de escritorio 1440 × 900, escala 1. Los resultados son puntuales y no demuestran conformidad completa; no se guardaron capturas ni datos de personas.
+
+### Flujos y teclado
+
+- En [búsqueda](https://remax.bo/search), al abrir el selector de ciudades y seleccionar una ciudad pública, la navegación cambió a una ruta de búsqueda por ciudad con parámetros de orden y página. Esto comprueba esa transición únicamente; no se verificaron combinaciones, limpieza, paginación, resultados vacíos ni retorno. Una recarga posterior coincidió con una respuesta de coordenadas, por lo que no se afirma persistencia reproducible del filtro tras recargar.
+- QA probó en escritorio: enfocar el botón de búsqueda avanzada y pulsar Enter abrió un elemento `role=dialog`, con `aria-modal=true` y `aria-labelledby`; el foco permaneció en el activador exterior. Con un Tab, pasó a un interruptor exterior sin nombre expuesto en el árbol accesible; Escape cerró el diálogo sin devolver el foco al activador en esa secuencia. No prueba otros navegadores, móvil, Shift+Tab o lector de pantalla. Para nuestro producto: enfocar dentro del modal, contener la navegación mientras esté abierto, nombrar el interruptor, cerrar con Escape y devolver el foco; cubrir con pruebas funcionales.
+
+### Subdominios
+
+Builder consultó pasivamente búsquedas, enlaces y un [índice público de certificados](https://crt.sh/?q=%25.remax.bo&output=json). Un certificado histórico no demuestra servicio activo ni público. En esta muestra:
+
+| Candidato | Resultado observado sin autenticación | Alcance |
+|---|---|---|
+| `www.remax.bo` | HTTPS respondió 301 hacia la portada de `remax.bo`, que respondió 200. | Alias de la portada; no se identificó landing independiente. |
+| `lp.remax.bo` | La verificación TLS falló por discrepancia entre certificado y nombre de host; cliente informó código 60 y HTTP 000. | Detenida la inspección; no se ignoró TLS. Contenido, accesibilidad pública y redirección no confirmados. Solicitar al usuario una URL pública alternativa verificable o acceso seguro apropiado antes de continuar ese punto. |
+
+El índice también devolvió nombres que por su denominación podrían corresponder a administración, correo, calendario, contactos o almacenamiento; no se accedió a ellos ni se presume su disponibilidad o carácter público. El inventario es una muestra pasiva, no exhaustiva.
+
 ## Actualización de inspección visual y accesibilidad
 
 Fecha: 2026-12-10, zona America/La_Paz. Método: navegador integrado de Orca, vistas 1440 × 900, 390 × 844 y 320 × 640 píxeles CSS, escala 1; inspección visual puntual, árbol accesible, Tab/Enter/Escape y lectura acotada de propiedades del DOM. Las capturas temporales se examinaron sin incorporarlas al repositorio por contener marcas, fotografías o datos ajenos; no existe evidencia histórica visual conservada. La captura que fallaba previamente funcionó en este intento. La revisión es una muestra, no una auditoría de conformidad ni cubre navegadores y dispositivos reales.
