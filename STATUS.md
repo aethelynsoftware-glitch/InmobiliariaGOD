@@ -13,6 +13,7 @@ Actualizado: 2026-12-11.
 
 ## Bloqueos y decisiones pendientes
 
+- QA PR #5: instalación limpia independiente interrumpida por `ENOSPC`; `/tmp` en tmpfs registró 100 % de uso. No se ejecutó el resto de esa batería independiente. Repetir en un directorio temporal nuevo sobre `/home`, con espacio disponible y `TMPDIR` explícito, y registrar el resultado para el SHA revisado antes de aprobar. No eliminar archivos ajenos ni el respaldo.
 - Auditoría visual: la captura de Orca volvió a funcionar; el timeout previo no se reprodujo. No se guardaron imágenes con contenido de terceros. La cobertura visual, de teclado y de subdominios permanece incompleta; una consulta pasiva al índice de certificados agotó el tiempo de espera sin identificar causa.
 - Subdominio público candidato: el índice de certificados respondió en una consulta posterior. `www.remax.bo` redirigió a la portada; `lp.remax.bo` presentó discrepancia TLS de certificado y host. Inspección detenida sin eludir TLS; solicitar al usuario una URL pública alternativa verificable o acceso seguro apropiado para ese punto.
 - Protección y PR: QA verificó en Orca la regla de `main`, una aprobación y `verify` obligatorio, antes de integrar los PR #1 y #2. Toda nueva propuesta requiere revisión de su SHA, privacidad, CI y aprobación en GitHub.
