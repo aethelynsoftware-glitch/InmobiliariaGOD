@@ -1,5 +1,15 @@
 # Auditoría pública T0.1 — corte parcial
 
+## Actualización de teclado y formularios
+
+Fecha: 2026-12-11, zona America/La_Paz. Inspección puntual sin autenticación ni envío de datos en el navegador de Orca; no se guardaron capturas ni información personal. Los resultados describen únicamente las secuencias probadas y no acreditan conformidad general.
+
+- En [inicio](https://remax.bo/), escritorio 1440 × 900, escala 1, dos pulsaciones de Tab llevaron sucesivamente a los primeros dos enlaces de navegación; Shift+Tab devolvió el foco al primero. La propiedad CSS `outline-style` del primer enlace devolvió `none`, pero no se verificaron otros indicadores visuales de foco y no se concluye que sea invisible. Una carga inicial mostró página vacía y una recarga posterior sí cargó contenido; no se identificó la causa.
+- QA inspeccionó [venta](https://remax.bo/sell), móvil 390 × 844 y escritorio 1440 × 900, escala 1: el primer campo probado tenía etiqueta asociada y era obligatorio. En móvil, Tab llevó al selector siguiente y Shift+Tab regresó al campo; Enter abrió el selector y Escape lo cerró, con `aria-expanded` de `true` a `false` y foco conservado. En escritorio se observó apertura, cierre y foco conservado en el selector. QA no completó ni envió el formulario.
+- El árbol accesible expuso nombres genéricos repetidos en varios selectores de venta. Es una posible dificultad de identificación, pendiente de comprobar en contexto y con lector de pantalla. Para nuestro producto se requieren etiquetas descriptivas y únicas, foco visible y pruebas de teclado. No se verificaron flechas, validación de errores, lector de pantalla, el recorrido completo ni otros dispositivos.
+- Builder probó [búsqueda](https://remax.bo/search) en escritorio 1440 × 900: seleccionó dos habitaciones, venta y un baño y aplicó los filtros. Orca informó una ruta de venta por ciudad con parámetros de habitaciones, baños, orden y página; esto demuestra la transición observada, no la corrección individual de los inmuebles. En una pestaña nueva, al seleccionar página 2 se informó una URL con filtros y `page=2`, pero la lectura posterior volvió a mostrar `/search`; no se confirma estabilidad ni contenido de esa página.
+- En la misma prueba, una recarga mostró una respuesta JSON del endpoint de coordenadas en vez de la interfaz y una navegación posterior produjo resultado ambiguo. Orca rechazó dos clics en «Limpiar filtros» porque la cabecera cubría el control; Atrás devolvió `/search` sin confirmar restauración. No se puede atribuir estos comportamientos al sitio o a la herramienta; persistencia, limpieza y retorno siguen sin verificar. No se enviaron formularios ni se copiaron datos de inmuebles.
+
 ## Actualización de flujos, accesibilidad y descubrimiento pasivo
 
 Fecha: 2026-12-11, zona America/La_Paz. La inspección se realizó sin autenticación ni envío de formularios, con el navegador integrado de Orca y viewport de escritorio 1440 × 900, escala 1. Los resultados son puntuales y no demuestran conformidad completa; no se guardaron capturas ni datos de personas.
@@ -42,7 +52,7 @@ Observaciones de accesibilidad puntuales, no diagnósticos exhaustivos:
 
 Descubrimiento pasivo coordinado con Builder y QA: las búsquedas indexadas y enlaces conocidos no identificaron un subdominio web público independiente verificable; esto no demuestra inexistencia. La consulta pasiva a un índice público de certificados agotó el tiempo de espera de 20 s, sin concluir si existen otros nombres. Solo se consideran candidatos con evidencia de acceso público; sin explorar intranets ni evadir controles. En la consulta inicial el visor textual no permitió confirmar el contenido de `/sell` y `/franchising`; Builder las inspeccionó posteriormente en Orca como se indica en la tabla. Siguen pendientes el teclado, foco, validación y comportamiento de sus formularios, sin enviar datos a la referencia.
 
-Fecha: 2026-12-10, zona America/La_Paz. Base del proyecto: `f8820be`. Referencia de UX, no licencia para reutilizar contenido. No se accedió a cuentas, áreas privadas ni se enviaron formularios.
+Registro histórico inicial del 2026-12-10, zona America/La_Paz, base `f8820be`. Las observaciones y pendientes de este bloque reflejan ese momento; las actualizaciones posteriores aparecen arriba. Referencia de UX, no licencia para reutilizar contenido. No se accedió a cuentas, áreas privadas ni se enviaron formularios.
 
 ## Método y límites
 
