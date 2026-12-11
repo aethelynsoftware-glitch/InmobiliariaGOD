@@ -5,7 +5,7 @@ Actualizado: 2026-12-10.
 ## Estado actual
 
 - La base limpia se publicó en `main`. El PR #2 de bootstrap se integró en `9386464`; el repositorio incluye aplicación, dependencias y CI. No hay migraciones ni servicios reales configurados.
-- T0.1 sigue en curso: `docs/reference-audit.md` recoge observaciones visuales puntuales de inicio, búsqueda, ficha, directorios y landings en escritorio y móvil, hallazgos de accesibilidad, resultados indexados y límites. La cobertura de páginas, subdominios y flujos sigue incompleta; no se declara cerrada.
+- T0.1 sigue en curso: `docs/reference-audit.md` recoge observaciones visuales y de teclado puntuales, transición de búsqueda por ciudad y descubrimiento pasivo de subdominios. La cobertura de páginas, subdominios y flujos sigue incompleta; no se declara cerrada.
 - QA pidió anonimizar un enlace de perfil individual y aclarar que no se conservó evidencia histórica independiente; el documento indica estos límites. Se preparó historia limpia con respaldo privado tras detectarse un identificador personal en historia antigua; no publicar las referencias antiguas ni reescribirlas o eliminarlas unilateralmente.
 - La propuesta de actualización de auditoría fue validada localmente con `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` (4 pruebas) y `npm run test:integration` (HTTP correcto). QA detectó y se corrigió un falso positivo posible de la prueba HTTP; las regresiones de colisión, fallo de arranque y limpieza pasaron.
 - Para la ampliación visual de esta rama se repitieron `npm ci`, lint, typecheck, build, test (4 pasaron) e integración HTTP: todos finalizaron correctamente. `npm ci` informó cero vulnerabilidades conocidas y la advertencia de soporte de ESLint indicada abajo. QA y CI remotos siguen pendientes para esta propuesta.
@@ -13,6 +13,7 @@ Actualizado: 2026-12-10.
 ## Bloqueos y decisiones pendientes
 
 - Auditoría visual: la captura de Orca volvió a funcionar; el timeout previo no se reprodujo. No se guardaron imágenes con contenido de terceros. La cobertura visual, de teclado y de subdominios permanece incompleta; una consulta pasiva al índice de certificados agotó el tiempo de espera sin identificar causa.
+- Subdominio público candidato: el índice de certificados respondió en una consulta posterior. `www.remax.bo` redirigió a la portada; `lp.remax.bo` presentó discrepancia TLS de certificado y host. Inspección detenida sin eludir TLS; solicitar al usuario una URL pública alternativa verificable o acceso seguro apropiado para ese punto.
 - Protección y PR: QA verificó en Orca la regla de `main`, una aprobación y `verify` obligatorio, antes de integrar los PR #1 y #2. Toda nueva propuesta requiere revisión de su SHA, privacidad, CI y aprobación en GitHub.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados. No crear integraciones reales sin la configuración y autorización necesarias.
