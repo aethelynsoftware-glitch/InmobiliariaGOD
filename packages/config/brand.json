@@ -1,0 +1,6 @@
+{
+  "name": "Tu inmobiliaria",
+  "colors": { "background": "#f5f7fa", "text": "#172338", "accent": "#31577a" },
+  "typography": "system-ui",
+  "features": { "directory": false, "leadCapture": false }
+}

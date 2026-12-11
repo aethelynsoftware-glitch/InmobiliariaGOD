@@ -1,26 +1,59 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-10.
+Actualizado: 2026-12-11.
+
+## T1.1 abierta · Primer incremento de configuración por despliegue
+
+Sobre la base local `1917470`, el paquete `@inmobiliaria/config` exporta `BrandConfig`, `parseBrandConfig(input: unknown)` y `brandConfig`. El parser requiere `name` (1 a 100 caracteres tras recortar), `colors.{background,text,accent}` en formato `#RRGGBB` y `typography` (`system-ui` o `serif`). Las opciones booleanas `features.directory` y `features.leadCapture` valen `false` si se omiten. Campos desconocidos o valores inválidos producen `TypeError`. El layout de la candidata usa el nombre para los títulos y aplica la paleta y tipografía a las rutas públicas.
+
+Comprobación local con Node 26.14.0: `npm ci --offline --no-audit` instaló 361 paquetes desde caché y advirtió del fin de soporte de ESLint 9.39.5. Pasaron lint, typecheck, build, las cuatro pruebas de `npm test`, cuatro pruebas adicionales con `node --test packages/config/test/config.test.mjs` y la integración HTTP local de `npm run test:integration`. La auditoría de vulnerabilidades quedó fuera de la instalación offline. Continúan pendientes la revisión conjunta y la verificación de accesibilidad en las páginas integradas.
+
+## Candidata T1.1 para revisión local
+
+Cadena comprobada con Git: `1917470` (main local) → `7526445` (paquetes) → `7525475` (portal) → `60c8a35` (agencia) → `97c9e8c` (documentación y base del worktree). La rama `pololi15/t11-config-flags` continúa esa historia.
+
+Cada despliegue prepara su propio `packages/config/brand.json` antes de compilar. La marca inicial conserva los valores previos. Un par texto/fondo o acento/fondo por debajo de 4,5:1 en luminancia relativa sRGB produce `TypeError`. Son los pares usados para cuerpo, enlaces, campos, botón invertido y contorno de foco. Los tests comprueban blanco sobre blanco y los grises a ambos lados del umbral. La medición de estos tokens solo cubre esos pares.
+
+Las dos opciones son independientes. Con directorio desactivado se omite el aviso; al activarlo se indica que agentes y oficinas no están disponibles. Sus rutas de índice y detalle devuelven 404. Con captación activa se explica la ausencia de canal configurado. Ambos estados carecen de formulario de contacto o destino de envío. El buscador GET sigue disponible. La demo `/agencia` es pública, ficticia y de solo lectura; `noindex` es una indicación para buscadores y el acceso es público.
+
+Las pruebas SSR recorren la matriz de opciones y dos identidades. Las pruebas HTTP de producción verifican los metadatos, el tema, las rutas directas, los formularios GET y el destino de salto con `tabindex="-1"`. En builds locales con JSON temporal pasaron build e integración para ambas opciones activas (marca «Umbral de Papel», serif) y para cada opción activa por separado. La configuración versionada conserva ambas desactivadas. QA aún debe verificar foco y recorrido con teclado real, lector de pantalla, apariencia y responsive. El usuario autorizó preparar un PR con historia condensada; PR, CI remoto y revisión del SHA final siguen pendientes de verificación.
+
+QA reprodujo en `e84c33d` dos fallos de `npm test` (35 de 37 pasaron) al configurar «Umbral de Papel» con ambas opciones activas. Las pruebas de portada y configuración exigían a cualquier despliegue el nombre neutro y las dos opciones desactivadas. Ahora el parser prueba esos valores con una entrada explícita y la prueba de despliegue contrasta la marca cargada con su JSON. La matriz reproducible `npm run test:brands` ejecuta unitarias, build e integración HTTP para dos identidades y cuatro combinaciones por identidad en una copia temporal. Un fallo simulado de las unitarias devolvió el código 42 y eliminó la copia; el JSON del worktree conservó sus bytes originales.
+
+## Candidata local de integración
+
+Los siete commits seleccionados sobre `1917470` reúnen los cuatro paquetes. El catálogo valida filtros y pagina con orden estable. La UI aporta navegación, buscador, tarjetas y mensajes de estado. Captación valida el consentimiento y distingue los estados sin configurar y simulado. El mock no envía solicitudes ni almacena contactos. La inyección de proveedores reales carece de autorización.
+
+El comando raíz `npm test`, usado por el job `verify`, incluye las suites de raíz, UI, configuración, dominio y captación. Las pruebas de UI verifican marcado renderizado en servidor (SSR). La apariencia, el foco y los recorridos con teclado real quedan sin verificar. La integración inicial comprobaba la portada técnica en loopback.
+
+## Candidata local del portal público
+
+Sobre `7526445`, inicio, listado y fichas comparten el tema configurado y un catálogo validado de cuatro propiedades ficticias. La búsqueda GET aplica los filtros del dominio. Los filtros inválidos se presentan con HTTP 200, una alerta y cero tarjetas. Una ficha inexistente devuelve HTTP 404. Solo se ofrecen enlaces locales y el contacto se muestra deshabilitado. Las pruebas cubren marcado SSR con dos configuraciones y respuestas HTTP del servidor de producción en loopback. La revisión independiente del nuevo SHA y la verificación visual, con teclado y con lector de pantalla siguen pendientes.
+
+## Demo local de agencia
+
+La demo de solo lectura (`60c8a35`) parte del portal público (`7525475`) y enlaza al catálogo. Ambos son candidatos locales fuera de `main` y siguen pendientes de aprobación como producto.
 
 ## Estado actual
 
 - La base limpia se publicó en `main`. El PR #2 de bootstrap se integró en `9386464`; el repositorio incluye aplicación, dependencias y CI. No hay migraciones ni servicios reales configurados.
-- T0.1 sigue en curso: `docs/reference-audit.md` recoge observaciones visuales y de teclado puntuales, transición de búsqueda por ciudad y descubrimiento pasivo de subdominios. La cobertura de páginas, subdominios y flujos sigue incompleta; no se declara cerrada.
-- QA pidió anonimizar un enlace de perfil individual y aclarar que no se conservó evidencia histórica independiente; el documento indica estos límites. Se preparó historia limpia con respaldo privado tras detectarse un identificador personal en historia antigua; no publicar las referencias antiguas ni reescribirlas o eliminarlas unilateralmente.
+- T0.1 permanece incompleta. El registro histórico conserva observaciones puntuales de navegación, búsqueda por ciudad, teclado y descubrimiento pasivo. La evidencia preservada no permite reproducirlas de forma independiente. La investigación externa está suspendida por instrucción vigente. El prototipo local de diseño propio white-label puede avanzar, aunque T0.1 sigue siendo un requisito para cerrar T1.3.
+- QA pidió anonimizar un enlace de perfil individual y aclarar que no se conservó evidencia histórica independiente; el documento indica estos límites. El historial Git conserva documentación previa. Se preparó historia limpia con respaldo privado tras detectarse un identificador personal en historia antigua; no publicar las referencias antiguas ni reescribirlas o eliminarlas unilateralmente.
 - La propuesta de actualización de auditoría fue validada localmente con `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` (4 pruebas) y `npm run test:integration` (HTTP correcto). QA detectó y se corrigió un falso positivo posible de la prueba HTTP; las regresiones de colisión, fallo de arranque y limpieza pasaron.
-- Para la ampliación visual de esta rama se repitieron `npm ci`, lint, typecheck, build, test (4 pasaron) e integración HTTP: todos finalizaron correctamente. `npm ci` informó cero vulnerabilidades conocidas y la advertencia de soporte de ESLint indicada abajo. QA y CI remotos siguen pendientes para esta propuesta.
+- Para la ampliación visual histórica se repitieron `npm ci`, lint, typecheck, build, test (4 pasaron) e integración HTTP: todos finalizaron correctamente. `npm ci` informó cero vulnerabilidades conocidas y la advertencia de soporte de ESLint indicada abajo. QA y CI remotos siguen pendientes según el registro de aquella propuesta.
 
 ## Bloqueos y decisiones pendientes
 
+- Integración de la candidata `543b1c9`: el árbol actual fue validado localmente, pero la cadena de commits añadiría al remoto siete objetos históricos con referencias de marca anteriores. Se preparó el commit local `e0b8a6738cf0684f4706fb744836401078d04922` con el mismo árbol y como padre la base `1917470`; no se reescribió ninguna referencia existente. El usuario autorizó usar este historial condensado; revisar el SHA final y completar PR y checks antes de integrar.
+- Protección remota: la consulta API de protección devolvió HTTP 404 con la cuenta disponible; no se pudo verificar la regla ni concluir que no exista. El usuario autorizó abrir el PR y asumió la revisión manual de la regla en GitHub si persiste el 404. Antes de integrar, confirmar con evidencia verificable la regla efectiva, base, aprobación y CI; no atribuir la revisión manual a QA.
+
 - Auditoría visual: la captura de Orca volvió a funcionar; el timeout previo no se reprodujo. No se guardaron imágenes con contenido de terceros. La cobertura visual, de teclado y de subdominios permanece incompleta; una consulta pasiva al índice de certificados agotó el tiempo de espera sin identificar causa.
-- Subdominio público candidato: el índice de certificados respondió en una consulta posterior. `www.remax.bo` redirigió a la portada; `lp.remax.bo` presentó discrepancia TLS de certificado y host. Inspección detenida sin eludir TLS; solicitar al usuario una URL pública alternativa verificable o acceso seguro apropiado para ese punto.
+- En una consulta histórica posterior, un alias redirigió a la portada y otro candidato presentó una discrepancia entre certificado y host. La inspección se detuvo sin eludir TLS. Su contenido quedó sin verificar. La suspensión vigente comprende también este candidato.
 - Protección y PR: QA verificó en Orca la regla de `main`, una aprobación y `verify` obligatorio, antes de integrar los PR #1 y #2. Toda nueva propuesta requiere revisión de su SHA, privacidad, CI y aprobación en GitHub.
 - Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias.
 - Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados. No crear integraciones reales sin la configuración y autorización necesarias.
-- ESLint 9.39.5 carece de soporte según npm y se eligió por compatibilidad con los complementos actuales de Next; evaluar una actualización compatible antes de producción.
+- ESLint 9.39.5 carece de soporte según npm y se eligió por compatibilidad con los complementos actuales de Next; la evaluación offline independiente encontró en caché 9.39.4 y 9.39.5 sin soporte y 10.16.0 incompatible con los requisitos de pares de los plugins disponibles para eslint-config-next 16.5.1. La actualización requiere una fuente vigente autorizada o una instantánea offline con artefactos compatibles y evidencia de soporte, seguida de la batería completa. El lockfile se mantiene y el prototipo puede continuar. La auditoría de vulnerabilidades sigue pendiente de una fuente autorizada.
 
-## Siguientes acciones
+## Siguiente acción de la candidata
 
-1. QA & Release: revisar evidencia, límites, privacidad y pruebas del siguiente PR de auditoría antes de integrar.
-2. Investigación: ampliar T0.1 a fichas, directorios, landings, teclado y subdominios públicos verificables sin incluir datos privados o personales.
-3. Tech Lead: coordinar cambios de rama y publicación del PR sin transferir referencias antiguas ni sobrescribir trabajo ajeno.
+QA & Release revisará el SHA local, las pruebas y la privacidad. La revisión se limita a los artefactos locales del proyecto. La publicación y la integración en `main` quedan pendientes de autorización.

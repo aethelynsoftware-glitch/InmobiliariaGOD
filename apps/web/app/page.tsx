@@ -1,6 +1,14 @@
-import { brandConfig } from '@inmobiliaria/config';
-import { PageShell } from '@inmobiliaria/ui';
+import Link from 'next/link';
+import { Filters } from '../components/Filters';
 
 export default function Home() {
-  return <PageShell><div className="content"><p className="eyebrow">Plataforma inmobiliaria</p><h1>{brandConfig.name}</h1><p>Un espacio para encontrar tu próximo lugar.</p><p>Estamos preparando nuestra oferta de propiedades.</p></div></PageShell>;
+  return <>
+    <section className="hero"><div>
+      <p className="overline">Catálogo inmobiliario</p>
+      <h1>Encuentra tu próximo lugar.</h1>
+      <p>Explora propiedades ficticias en venta, alquiler y anticrético.</p>
+      <Link href="/propiedades">Ver todas las propiedades →</Link>
+    </div><div className="architecture" aria-hidden="true"><i /><i /><i /></div></section>
+    <section className="panel"><h2>Buscar por operación y ciudad</h2><Filters /></section>
+  </>;
 }

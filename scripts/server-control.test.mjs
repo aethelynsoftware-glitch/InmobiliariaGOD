@@ -32,3 +32,12 @@ test('rechaza colisión con servidor impostor aunque responda con contenido espe
 test('rechaza si el proceso hijo falla antes de arrancar', async () => {
   await assert.rejects(startServer(fileURLToPath(new URL('./fixtures/no-existe.mjs', import.meta.url))), /terminó antes de arrancar/);
 });
+
+test('verifica la identidad también al consultar rutas secundarias', async () => {
+  const server = await startServer(fixture);
+  try {
+    const wrongIdentity = { ...server, info: { ...server.info, token: 'otro-proceso' } };
+    await assert.rejects(requestOwnedServer(wrongIdentity, '/propiedades'), /servidor ajeno/);
+    await assert.rejects(requestOwnedServer(server, '//otro.invalid/'), /Destino ajeno/);
+  } finally { await server.stop(); }
+});
