@@ -1,5 +1,27 @@
 # Auditoría pública T0.1 — corte parcial
 
+## Actualización de inspección visual y accesibilidad
+
+Fecha: 2026-12-10, zona America/La_Paz. Método: navegador integrado de Orca, vistas 1440 × 900, 390 × 844 y 320 × 640 píxeles CSS, escala 1; inspección visual puntual, árbol accesible, Tab/Enter/Escape y lectura acotada de propiedades del DOM. Las capturas temporales se examinaron sin incorporarlas al repositorio por contener marcas, fotografías o datos ajenos; no existe evidencia histórica visual conservada. La captura que fallaba previamente funcionó en este intento. La revisión es una muestra, no una auditoría de conformidad ni cubre navegadores y dispositivos reales.
+
+| Superficie | Observación directa y límite | Decisión propuesta para nuestro producto |
+|---|---|---|
+| [Inicio](https://remax.bo/) 1440 × 900 | Barra superior horizontal; hero centrado sobre imagen oscurecida, cuatro acciones y buscador horizontal. Bajo el hero aparecen tarjetas de navegación. Solo se inspeccionó la zona inicial. | P0: jerarquía clara, acciones y búsqueda accesibles; utilizar identidad, fotografías y textos propios. |
+| Inicio 390 × 844 y 320 × 640 | Cabecera compacta con menú; acciones apiladas y buscador en una tarjeta vertical. A 320 × 640 el buscador queda por debajo de la primera pantalla, alcanzable mediante desplazamiento; no se juzgó toda la página. En una medición inicial de 320 × 640, `scrollWidth` coincidió con el ancho del viewport, sin probar todos los estados. | P0: reflujo adaptativo; verificar que controles y resultados sigan accesibles a 320 y 390 píxeles sin desbordamiento inesperado. |
+| [Búsqueda](https://remax.bo/search), diálogo avanzado 1440 × 900 y 390 × 844 | En escritorio aparece un diálogo ancho de varias columnas sobre resultados y mapa; en móvil se presenta como panel vertical desplazable. No se verificaron todos los filtros, sus efectos ni el mapa. | P1: diálogo con grupos semánticos, foco gestionado, controles visibles y accesibles, cierre, aplicación y limpieza comprobables con teclado. |
+| [Ficha de propiedad](https://remax.bo/propiedad/venta-oficina-cochabamba-centro-120123012-75), 1440 × 900 y 390 × 844 | En escritorio la zona inicial muestra navegación jerárquica, título, imagen grande con miniaturas laterales y controles de galería; en móvil la galería se reorganiza con miniaturas horizontales. Solo se inspeccionó la parte superior; no se probaron contactos ni galería. | P0: galería adaptable con navegación y alternativa textual accesibles; no incorporar fotografías ni datos del inmueble de referencia. |
+| [Oficinas](https://remax.bo/offices) y [agentes](https://remax.bo/agents), 1440 × 900 y 390 × 844 | Builder observó hero, filtros y tarjetas, con filtros laterales en escritorio y controles apilados en móvil; no verificó búsqueda, foco ni estados completos. | P0: directorios y filtros adaptables, con datos propios y relaciones comprobables. |
+| [Venta](https://remax.bo/sell) y [franquicias](https://remax.bo/franchising), 1440 × 900 y 390 × 844 | Builder observó hero, introducción y formularios por secciones; en móvil el contenido se dispone en una columna. No se completaron ni enviaron formularios. | P1: campos etiquetados, validación y consentimiento; integración solo mediante proveedor autorizado. |
+
+Observaciones de accesibilidad puntuales, no diagnósticos exhaustivos:
+
+- En el inicio, el documento declara `lang=en` aunque el contenido observado está en español. El árbol accesible del botón del menú móvil no expone un nombre; Tab enfocó un botón y Enter abrió la navegación. Escape cerró el menú en la prueba puntual y el foco quedó en `BODY`, sin evidencia de retorno al activador. Reproducir en 320 × 640: cargar inicio, Tab, Enter, Escape, consultar `document.activeElement`. Nuestro menú debe tener nombre, estado y retorno de foco; declarar el idioma real del documento. Falta comprobar otras rutas, orden completo y foco visible.
+- QA informó de una inspección independiente en 390 × 844: la [landing de alquiler](https://remax.bo/rent) mostró un título de documento discordante con el propósito de la página y un iframe de formulario sin atributo `title`; no se envió información. Tratarlo como hallazgo puntual a reproducir; nuestro producto debe usar títulos de página coherentes y nombres accesibles para frames.
+- Builder informó que el título del documento de la landing de franquicias no correspondía a su contenido; no se probó validación, envío ni foco. Es una observación puntual y refuerza el requisito de títulos coherentes.
+- Quedan sin verificar contraste medido, lector de pantalla, zoom al 200 %, orientación, mensajes de error, trampa de foco y flujos completos. No afirmar conformidad WCAG a partir de estas observaciones.
+
+Descubrimiento pasivo coordinado con Builder y QA: las búsquedas indexadas y enlaces conocidos no identificaron un subdominio web público independiente verificable; esto no demuestra inexistencia. La consulta pasiva a un índice público de certificados agotó el tiempo de espera de 20 s, sin concluir si existen otros nombres. Solo se consideran candidatos con evidencia de acceso público; sin explorar intranets ni evadir controles. En la consulta inicial el visor textual no permitió confirmar el contenido de `/sell` y `/franchising`; Builder las inspeccionó posteriormente en Orca como se indica en la tabla. Siguen pendientes el teclado, foco, validación y comportamiento de sus formularios, sin enviar datos a la referencia.
+
 Fecha: 2026-12-10, zona America/La_Paz. Base del proyecto: `f8820be`. Referencia de UX, no licencia para reutilizar contenido. No se accedió a cuentas, áreas privadas ni se enviaron formularios.
 
 ## Método y límites
@@ -42,7 +64,7 @@ Observación funcional adicional: al pulsar el primer botón temático «Ver má
 
 ## Bloqueos y siguientes pasos
 
-1. **Captura visual bloqueada:** Orca no pudo dibujar el frame en dos intentos. Se necesita un navegador/acceso de inspección visual funcional o asistencia del usuario para completar capturas sin datos personales y evaluar escritorio/móvil. No se afirma que sea un WAF ni falta de permiso del sitio.
+1. **Captura visual:** en la primera revisión Orca no pudo dibujar el frame en dos intentos; en la actualización posterior sí funcionó. Sigue pendiente ampliar la inspección de páginas y estados; no se afirma que el fallo histórico fuera WAF o falta de permiso.
 2. **Cobertura pendiente:** inspeccionar directamente detalle, directorios, perfiles, landings y cada subdominio público que se encuentre; registrar URL, fecha, método y evidencia. Verificar flujos con datos no personales, sin enviar formularios reales.
 3. **Accesibilidad pendiente:** probar foco, teclado, tamaños y estados; el árbol por sí solo no demuestra cumplimiento.
 4. **Integración bloqueada:** `main` contiene el bootstrap y GitHub muestra una regla para `main`, según coordinación. Los checks concretos y el comportamiento de la protección requieren verificación antes de integrar. La auditoría visual sigue pendiente.
