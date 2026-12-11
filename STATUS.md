@@ -4,22 +4,21 @@ Actualizado: 2026-12-10.
 
 ## Estado actual
 
-- Directorio inicialmente vacío; repositorio Git inicializado en `main`. Documentos de arranque creados según la excepción del flujo de PR. Ninguna fase se declara completa.
-- Arquitectura y tareas iniciales en `PLAN.md`. No hay aplicación, dependencias, CI, migraciones ni servicios configurados.
-- T0.1 en curso en rama `audit/t0-1`: `docs/reference-audit.md` registra evidencia directa del inicio y buscador, fuentes indexadas y criterios propuestos. La auditoría visual y de subdominios no está completa.
-- QA solicitó corregir un identificador personal en una URL y aclarar la falta de evidencia histórica conservada; ambos puntos se corrigieron en esta rama y requieren nueva revisión. La misma URL estaba en el plan inicial y también se anonimizó aquí.
-- QA confirmó las correcciones en `2a2fc59`, pero el identificador personal permanece en commits históricos de la base y de la rama. **No publicar ni integrar ese historial** hasta decidir con el usuario un tratamiento que elimine el identificador de la historia publicable y coordinarlo con Builder y QA; no reescribir unilateralmente. El dictamen general sigue bloqueado.
-- Pruebas `npm ci`, lint, typecheck, build, test e integración: **no ejecutadas**, aún no existe proyecto npm.
+- La base limpia se publicó en `main`. El PR #2 de bootstrap se integró en `9386464`; el repositorio incluye aplicación, dependencias y CI. No hay migraciones ni servicios reales configurados.
+- T0.1 sigue en curso: `docs/reference-audit.md` recoge observaciones directas limitadas, resultados indexados y criterios propuestos. La auditoría visual, la cobertura de subdominios y la comprobación de flujos siguen incompletas; no se declara cerrada.
+- QA pidió anonimizar un enlace de perfil individual y aclarar que no se conservó evidencia histórica independiente; el documento indica estos límites. Se preparó historia limpia con respaldo privado tras detectarse un identificador personal en historia antigua; no publicar las referencias antiguas ni reescribirlas o eliminarlas unilateralmente.
+- La propuesta de actualización de auditoría fue validada localmente con `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` (4 pruebas) y `npm run test:integration` (HTTP correcto). QA detectó y se corrigió un falso positivo posible de la prueba HTTP; las regresiones de colisión, fallo de arranque y limpieza pasaron.
 
 ## Bloqueos y decisiones pendientes
 
-- Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. Cobertura de subdominios sigue pendiente.
-- Flujo de PR remoto: `origin` y `main` remoto apuntan a la base documental limpia `c50f736`. La persona administradora confirmó acceso en el navegador y GitHub muestra una regla para `main`. Se configuró revisión por PR; la selección de checks concretos sigue pendiente de su primera ejecución y de verificación independiente. No integrar hasta verificar protección, revisión aprobada y checks aplicables.
-- Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias. No se requieren credenciales para bootstrap o datos ficticios.
-- Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados; no necesarios para T0.1/T0.2. No crear integraciones reales sin la configuración y autorización necesarias.
+- Auditoría visual: dos capturas de Orca fallaron con `Page.captureScreenshot` por timeout al dibujar el frame. Se necesita un navegador de inspección visual funcional o asistencia del usuario; no se ha demostrado WAF ni falta de permisos. La cobertura de subdominios sigue pendiente.
+- Protección y PR: GitHub muestra una regla para `main`, según coordinación. Los checks concretos y el comportamiento efectivo de la protección requieren verificación independiente; QA & Release debe revisar el SHA propuesto, privacidad, CI y el PR antes de integrar.
+- Mapas reales: proveedor y requisitos de acceso no definidos; la integración real queda detenida hasta decidirlos y obtener las credenciales necesarias.
+- Hosting, dominio propio, datos reales y proveedores de mensajería: no seleccionados. No crear integraciones reales sin la configuración y autorización necesarias.
+- ESLint 9.39.5 carece de soporte según npm y se eligió por compatibilidad con los complementos actuales de Next; evaluar una actualización compatible antes de producción.
 
 ## Siguientes acciones
 
-1. Builder: T0.2 en rama/worktree independiente y PR; ejecutar la batería indicada en `PLAN.md`.
-2. Investigación: completar T0.1 en rama independiente tras resolver inspección visual; ampliar inventario público y no incluir contenido privado ni personal.
-3. QA & Release: verificar PRs, resultados y conflictos, especialmente `STATUS.md`, antes de integrar; no hacer push directo a `main`.
+1. QA & Release: revisar la reconciliación de `STATUS.md`, resultados locales, privacidad, protección y checks remotos sobre el SHA propuesto antes de integrar.
+2. Investigación: completar T0.1 tras resolver la inspección visual y ampliar el inventario público sin incluir datos privados o personales.
+3. Tech Lead: coordinar cambios de rama y publicación del PR sin transferir referencias antiguas ni sobrescribir trabajo ajeno.
